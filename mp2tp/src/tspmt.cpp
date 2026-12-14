@@ -710,19 +710,7 @@ void lcss::ProgramElement::swap(lcss::ProgramElement& src)
 
 void lcss::ProgramElement::addDescriptor(const lcss::Descriptor& desc)
 {
-    bool insert = true;
-    lcss::ProgramElement::iterator it;
-    for (it = begin(); it != end(); ++it)
-    {
-        if (it->tag() == desc.tag())
-        {
-            insert = false;
-            break;
-        }
-    }
-
-    if (insert)
-        descriptors_.push_back(desc);
+    descriptors_.push_back(desc);
 }
 
 lcss::ProgramElement::iterator lcss::ProgramElement::begin()
