@@ -125,6 +125,7 @@ int main(int argc, char* argv[])
     ofileKlv.close();
     ofileAudio.close();
     ofileExi.close();
+    ofileBdo.close();
     return ret;
 }
 
