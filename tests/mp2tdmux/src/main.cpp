@@ -26,6 +26,7 @@ int main(int argc, char* argv[])
     ofstream ofileKlv;
     ofstream ofileAudio;
     ofstream ofileExi;
+    ofstream ofileBdo;
 
     do
     {
@@ -48,10 +49,12 @@ int main(int argc, char* argv[])
         char ofnameKlv[_MAX_PATH];
         char ofnameAudio[_MAX_PATH];
         char ofnameExi[_MAX_PATH];
+        char ofnameBdo[_MAX_PATH];
         createFilename(argv[1], "h264", ofnameh264);
         createFilename(argv[1], "klv", ofnameKlv);
         createFilename(argv[1], "mp2", ofnameAudio);
         createFilename(argv[1], "exi", ofnameExi);
+        createFilename(argv[1], "bdo", ofnameBdo);
 
         ofileh264.open(ofnameh264, std::ios::out | std::ios::binary);
         if (!ofileh264)
@@ -84,9 +87,16 @@ int main(int argc, char* argv[])
             ret = 6;
             break;
         }
+        ofileBdo.open(ofnameBdo, std::ios::out | std::ios::binary);
+        if (!ofileBdo)
+        {
+            cerr << "Fail to open file " << ofnameBdo;
+            ret = 7;
+            break;
+        }
 
         uint8_t memblock[N]{};
-        MP2TFileDemux demux(ofileh264, ofileKlv, ofileAudio, ofileExi);
+        MP2TFileDemux demux(ofileh264, ofileKlv, ofileAudio, ofileExi, ofileBdo);
         try
         {
             while (ifile.good())
@@ -114,6 +124,8 @@ int main(int argc, char* argv[])
     ofileh264.close();
     ofileKlv.close();
     ofileAudio.close();
+    ofileExi.close();
+    ofileBdo.close();
     return ret;
 }
 
